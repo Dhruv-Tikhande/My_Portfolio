@@ -79,7 +79,7 @@ const About: React.FC = () => {
             
             <div className="about__text">
               <p className="about__description">
-                I’m a 3rd-year B.Tech Information Technology student with a strong interest in
+                I’m a 4th-year B.Tech Information Technology student with a strong interest in
                 Artificial Intelligence, Machine Learning, and software development. I enjoy
                 solving problems by building practical, real-world applications using modern
                 technologies.
