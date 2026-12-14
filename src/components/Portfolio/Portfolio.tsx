@@ -1,19 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Filter, X } from 'lucide-react';
+import { projects, Project } from '../../data/projects';
 import './Portfolio.css';
-
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  image: string;
-  video?: string;
-  categories: string[];
-  tags: string[];
-  projectUrl?: string;
-  githubUrl?: string;
-  highlights?: string[];
-}
 
 const Portfolio: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -33,109 +21,20 @@ const Portfolio: React.FC = () => {
     };
   }, []);
 
-  const projects: Project[] = [
-    {
-      id: 1,
-      title: 'Time Table Buddy Web App',
-      description: 'A web application that helps faculties create and manage lecture schedules while allowing students to easily view their class timetables.',
-      image: 'https://images.pexels.com/photos/3862130/pexels-photo-3862130.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop',
-      categories: ['web','software'],
-      tags: ['TypeScript', 'Web App', 'Scheduling', 'Software'],
-      //projectUrl: '',
-      githubUrl: 'https://github.com/Dhruv-Tikhande/Timetable_Buddy',
-      highlights: [
-        'Faculty-based lecture scheduling system',
-        'Student-friendly timetable view',
-        'Prevents lecture time conflicts',
-        'Simple and responsive web interface'
-      ]
-    },
-    {
-      id: 2,
-      title: 'Super Store Analysis System',
-      description: 'End-to-end analytics system for Super Store sales, combining ML-driven insights and a modern React UI.',
-      image: '/Images/Store.png',
-      //video: '/videos/store-demo.mp4', // optional
-      categories: ['ml', 'web'],
-      tags: ['Python', 'ML', 'React'],
-      githubUrl: 'https://github.com/Dhruv-Tikhande/Super_Store_Analysis',
-      highlights: [
-        'ML-based sales prediction',
-        'Interactive dashboards',
-        'Actionable business insights'
-      ]
-    },
-    {
-      id: 3,
-      title: 'Diamond Price Prediction',
-      description: 'Machine learning model for predicting diamond prices using regression algorithms.',
-      image: 'https://media.istockphoto.com/id/184303311/photo/three-beautiful-diamonds-on-a-black-background.jpg?s=612x612&w=0&k=20&c=_TUKoUkjTrsD78SHfFm4Oyy4r2RHv27-VczB-Zcxivo=',
-      categories: ['ml'],
-      tags: ['Python', 'ML', 'Regression'],
-      githubUrl: 'https://github.com/Dhruv-Tikhande/Diamond_Price_Prediction',
-      highlights: [
-        'Feature engineering',
-        'Regression model training',
-        'Performance evaluation'
-      ]
-    },
-    {
-      id: 4,
-      title: 'Mushroom Classification',
-      description: 'ML classification model to identify edible vs poisonous mushrooms.',
-      image: 'https://media.istockphoto.com/id/621261052/photo/amanita-muscaria-family.jpg?s=612x612&w=0&k=20&c=mvATY1PM8SaY99rE_wo2lURjW-Ggf99cePP59Vp1-8o=',
-      categories: ['ml'],
-      tags: ['Python', 'Classification'],
-      githubUrl: 'https://github.com/Dhruv-Tikhande/Mushroom_Edibility_Prediction',
-      highlights: [
-        'Binary classification',
-        'Multiple ML algorithms',
-        'High accuracy model'
-      ]
-    },
-    {
-      id: 5,
-      title: 'Unity Game Project - KickOff',
-      description: 'Interactive football game built using Unity with 2D/3D mechanics.',
-      image: '/Images/KickOff.png',
-      categories: ['game'],
-      tags: ['Unity','AR/VR','C#','Game Development',],
-      githubUrl: 'https://github.com/Dhruv-Tikhande/KickOFF_UnityGame',
-      highlights: [
-        'Player control mechanics',
-        'AI goalkeeping',
-        'Unity physics integration'
-      ]
-    },
-    {
-      id: 6,
-      title: 'Flight Management System',
-      description: 'Database-backed system to manage flights, passengers, and bookings.',
-      image: 'https://images.pexels.com/photos/358319/pexels-photo-358319.jpeg',
-      categories: ['software'],
-      tags: ['Java', 'MySQL'],
-      githubUrl: 'https://github.com/Dhruv-Tikhande/Flight_Management_System__NetBeans',
-      highlights: [
-        'CRUD operations',
-        'Database design',
-        'Desktop UI'
-      ]
-    }
-  ];
-
   const categories = [
     { id: 'all', label: 'All Projects', count: projects.length },
     { id: 'web', label: 'Web Apps', count: projects.filter(p => p.categories.includes('web')).length },
     { id: 'ml', label: 'ML & AI', count: projects.filter(p => p.categories.includes('ml')).length },
     { id: 'software', label: 'Software', count: projects.filter(p => p.categories.includes('software')).length },
-    { id: 'game', label: 'Games', count: projects.filter(p => p.categories.includes('game')).length }
+    { id: 'game', label: 'Games', count: projects.filter(p => p.categories.includes('game')).length },
+    { id: 'demo', label: 'Live Demo', count: projects.filter(p => p.categories.includes('demo')).length }
   ];
 
   const filteredProjects = useMemo(() => {
     return activeFilter === 'all'
       ? projects
       : projects.filter(project => project.categories.includes(activeFilter));
-  }, [activeFilter, projects]);
+  }, [activeFilter]);
 
   return (
     <section id="portfolio" className="portfolio">
@@ -172,10 +71,13 @@ const Portfolio: React.FC = () => {
               onClick={() => setSelectedProject(project)}
             >
               <div className="project-card__image">
-                <img src={project.image} alt={project.title} />
+                {project.image && <img src={project.image} alt={project.title} />}
               </div>
 
               <div className="project-card__content">
+                <div className="project-card__tags">
+                  <span className="tag">{project.origin}</span>
+                </div>
                 <h3 className="project-card__title">{project.title}</h3>
                 <p className="project-card__description">{project.description}</p>
                 <div className="project-card__tags">
@@ -203,13 +105,21 @@ const Portfolio: React.FC = () => {
                 {selectedProject.video ? (
                   <video src={selectedProject.video} autoPlay muted loop controls />
                 ) : (
-                  <img src={selectedProject.image} alt={selectedProject.title} />
+                  selectedProject.image && <img src={selectedProject.image} alt={selectedProject.title} />
                 )}
               </div>
 
               <div className="project-modal__info">
+                <div className="project-modal__tags">
+                  <span>{selectedProject.origin}</span>
+                </div>
                 <h3>{selectedProject.title}</h3>
                 <p>{selectedProject.description}</p>
+
+                <div className="project-modal__how-i-built">
+                  <h4>How I Built It</h4>
+                  <p>{selectedProject.howIBuilt}</p>
+                </div>
 
                 <div className="project-modal__tags">
                   {selectedProject.tags.map(tag => (

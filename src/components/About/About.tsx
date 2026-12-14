@@ -10,11 +10,11 @@ const About: React.FC = () => {
       'Game Development': 'game',
       'Database Management': 'software'
     };
-    
+
     const filterValue = skillToFilterMap[skillTitle] || 'all';
-    
+
     window.dispatchEvent(new CustomEvent('skillFilterChange', { detail: { filter: filterValue } }));
-    
+
     const portfolioSection = document.getElementById('portfolio');
     if (portfolioSection) {
       portfolioSection.scrollIntoView({ behavior: 'smooth' });
@@ -66,17 +66,17 @@ const About: React.FC = () => {
         <header className="about__header">
           <h2 className="about__title">About Me</h2>
         </header>
-        
+
         <div className="about__content">
           <div className="about__intro">
             <div className="about__image">
-              <img 
-                src="/Images/me2.png" 
-                alt="Dhruv Tikhande" 
+              <img
+                src="/Images/me2.png"
+                alt="Dhruv Tikhande"
               />
               <div className="about__image-overlay"></div>
             </div>
-            
+
             <div className="about__text">
               <p className="about__description">
                 I’m a 3rd-year B.Tech Information Technology student with a strong interest in
@@ -84,7 +84,7 @@ const About: React.FC = () => {
                 solving problems by building practical, real-world applications using modern
                 technologies.
               </p>
-              
+
               <p className="about__description">
                 My experience spans across AI-powered web applications, machine learning models,
                 and interactive game development using Unity. I focus on writing clean code,
@@ -101,7 +101,7 @@ const About: React.FC = () => {
               <div className="about__resume">
                 <a href="/Resume.pdf" download className="about-resume-btn">
                   <svg viewBox="0 0 24 24" className="about-resume-icon">
-                    <path 
+                    <path
                       d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"
                       stroke="currentColor"
                       strokeWidth="2"
@@ -114,8 +114,8 @@ const About: React.FC = () => {
               </div>
               <div className="about__stats">
                 <div className="stat">
-                  <span className="stat__number">15+</span>
-                  <span className="stat__label">Projects Completed</span>
+                  <span className="stat__number">10+</span>
+                  <span className="stat__label">Projects (coursework and personal)</span>
                 </div>
                 <div className="stat">
                   <span className="stat__number">6+</span>
@@ -123,21 +123,21 @@ const About: React.FC = () => {
                 </div>
                 <div className="stat">
                   <span className="stat__number">3+</span>
-                  <span className="stat__label">Years of Learning</span>
+                  <span className="stat__label">years learning and building</span>
                 </div>
               </div>
             </div>
           </div>
-          
+
           <div className="about__skills">
             <h3 className="skills__title">Technical Skills</h3>
             <div className="skills__grid">
               {skills.map((skill, index) => (
-                <div 
+                <div
                   key={skill.title}
                   className="skill-card"
                   onClick={() => handleSkillClick(skill.title)}
-                  style={{ 
+                  style={{
                     animationDelay: `${index * 0.1}s`,
                     '--skill-color': skill.color
                   } as React.CSSProperties}
@@ -153,7 +153,7 @@ const About: React.FC = () => {
               ))}
             </div>
           </div>
-          
+
           <div className="about__closing">
             <p className="about__description">
               My goal is to keep learning, build impactful projects, and create solutions that make a difference.
